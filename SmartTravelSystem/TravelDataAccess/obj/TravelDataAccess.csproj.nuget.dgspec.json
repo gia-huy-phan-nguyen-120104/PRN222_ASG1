@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Specialization7\\PRN222\\AG1\\ASG_PRN222_PhamHongQuan_De180093_SE18D05\\SmartTravelSystem\\TravelDataAccess\\TravelDataAccess.csproj": {}
+    "D:\\Specialization7\\PRN222\\AG1\\ASG_PRN222_TranVanTung_De180109_SE18D05\\SmartTravelSystem\\TravelDataAccess\\TravelDataAccess.csproj": {}
   },
   "projects": {
-    "D:\\Specialization7\\PRN222\\AG1\\ASG_PRN222_PhamHongQuan_De180093_SE18D05\\SmartTravelSystem\\TravelDataAccess\\TravelDataAccess.csproj": {
+    "D:\\Specialization7\\PRN222\\AG1\\ASG_PRN222_TranVanTung_De180109_SE18D05\\SmartTravelSystem\\TravelDataAccess\\TravelDataAccess.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Specialization7\\PRN222\\AG1\\ASG_PRN222_PhamHongQuan_De180093_SE18D05\\SmartTravelSystem\\TravelDataAccess\\TravelDataAccess.csproj",
+        "projectUniqueName": "D:\\Specialization7\\PRN222\\AG1\\ASG_PRN222_TranVanTung_De180109_SE18D05\\SmartTravelSystem\\TravelDataAccess\\TravelDataAccess.csproj",
         "projectName": "TravelDataAccess",
-        "projectPath": "D:\\Specialization7\\PRN222\\AG1\\ASG_PRN222_PhamHongQuan_De180093_SE18D05\\SmartTravelSystem\\TravelDataAccess\\TravelDataAccess.csproj",
+        "projectPath": "D:\\Specialization7\\PRN222\\AG1\\ASG_PRN222_TranVanTung_De180109_SE18D05\\SmartTravelSystem\\TravelDataAccess\\TravelDataAccess.csproj",
         "packagesPath": "C:\\Users\\admin\\.nuget\\packages\\",
-        "outputPath": "D:\\Specialization7\\PRN222\\AG1\\ASG_PRN222_PhamHongQuan_De180093_SE18D05\\SmartTravelSystem\\TravelDataAccess\\obj\\",
+        "outputPath": "D:\\Specialization7\\PRN222\\AG1\\ASG_PRN222_TranVanTung_De180109_SE18D05\\SmartTravelSystem\\TravelDataAccess\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

@@ -1,0 +1,381 @@
+﻿@{
+    ViewData["Title"] = "Privacy Policy";
+}
+
+<style>
+    .privacy-page {
+        padding: 40px 0;
+    }
+
+    .privacy-hero {
+        background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%);
+        border-radius: 24px;
+        padding: 50px 40px;
+        margin-bottom: 40px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 15px 50px rgba(0, 180, 219, 0.3);
+    }
+
+    .privacy-hero::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -15%;
+        width: 400px;
+        height: 400px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+    }
+
+    .privacy-hero::after {
+        content: '';
+        position: absolute;
+        bottom: -30%;
+        left: -10%;
+        width: 250px;
+        height: 250px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 50%;
+    }
+
+    .privacy-hero-content {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .privacy-hero-icon {
+        width: 100px;
+        height: 100px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+        flex-shrink: 0;
+    }
+
+    .privacy-hero-text h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin: 0 0 10px;
+    }
+
+    .privacy-hero-text p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        margin: 0;
+    }
+
+    .privacy-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+
+    .privacy-card {
+        background: white;
+        border-radius: 20px;
+        padding: 35px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+    }
+
+    .privacy-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+    }
+
+    .privacy-card-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        margin-bottom: 20px;
+    }
+
+    .privacy-card-icon.blue {
+        background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        color: #0083b0;
+    }
+
+    .privacy-card-icon.green {
+        background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+        color: #2e7d32;
+    }
+
+    .privacy-card-icon.purple {
+        background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+        color: #7b1fa2;
+    }
+
+    .privacy-card-icon.orange {
+        background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+        color: #ef6c00;
+    }
+
+    .privacy-card h3 {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #1a1a2e;
+        margin-bottom: 15px;
+    }
+
+    .privacy-card p {
+        color: #666;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    .privacy-card ul {
+        color: #666;
+        line-height: 2;
+        padding-left: 20px;
+        margin: 0;
+    }
+
+    .privacy-card ul li {
+        margin-bottom: 8px;
+    }
+
+    .privacy-full-card {
+        grid-column: 1 / -1;
+    }
+
+    .privacy-image-section {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 20px;
+        padding: 40px;
+        margin-top: 30px;
+        display: flex;
+        align-items: center;
+        gap: 40px;
+    }
+
+    .privacy-image {
+        flex: 0 0 300px;
+        text-align: center;
+    }
+
+    .privacy-image img {
+        max-width: 100%;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .privacy-image-placeholder {
+        width: 280px;
+        height: 200px;
+        background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%);
+        border-radius: 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        box-shadow: 0 10px 30px rgba(0, 180, 219, 0.3);
+    }
+
+    .privacy-image-placeholder i {
+        font-size: 64px;
+        margin-bottom: 15px;
+        opacity: 0.9;
+    }
+
+    .privacy-image-placeholder span {
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    .privacy-image-text {
+        flex: 1;
+    }
+
+    .privacy-image-text h3 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1a1a2e;
+        margin-bottom: 15px;
+    }
+
+    .privacy-image-text p {
+        color: #666;
+        line-height: 1.8;
+        margin-bottom: 20px;
+    }
+
+    .contact-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: white;
+        padding: 15px 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .contact-item i {
+        color: #00b4db;
+        font-size: 20px;
+    }
+
+    .contact-item span {
+        color: #333;
+        font-weight: 500;
+    }
+
+    .last-updated {
+        text-align: center;
+        margin-top: 40px;
+        padding: 20px;
+        background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+        border-radius: 14px;
+        color: #627d98;
+    }
+
+    .last-updated i {
+        margin-right: 8px;
+    }
+
+    @@media (max-width: 768px) {
+        .privacy-content {
+            grid-template-columns: 1fr;
+        }
+
+        .privacy-hero-content {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .privacy-hero-text h1 {
+            font-size: 2rem;
+        }
+
+        .privacy-image-section {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .privacy-image {
+            flex: none;
+        }
+    }
+</style>
+
+<div class="privacy-page">
+    <!-- Hero Section -->
+    <div class="privacy-hero">
+        <div class="privacy-hero-content">
+            <div class="privacy-hero-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <div class="privacy-hero-text">
+                <h1>Privacy Policy</h1>
+                <p>Your privacy is important to us. Learn how Smart Travel System protects your personal information.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Cards -->
+    <div class="privacy-content">
+        <div class="privacy-card">
+            <div class="privacy-card-icon blue">
+                <i class="fas fa-database"></i>
+            </div>
+            <h3>Information We Collect</h3>
+            <p>We collect information you provide directly to us, such as when you create an account, make a booking, or contact us for support.</p>
+            <ul>
+                <li>Personal identification (name, email, phone)</li>
+                <li>Booking and travel preferences</li>
+                <li>Payment information (securely processed)</li>
+            </ul>
+        </div>
+
+        <div class="privacy-card">
+            <div class="privacy-card-icon green">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h3>How We Protect Your Data</h3>
+            <p>We implement industry-standard security measures to protect your personal information from unauthorized access.</p>
+            <ul>
+                <li>SSL encryption for all data transfers</li>
+                <li>Secure password hashing</li>
+                <li>Regular security audits</li>
+            </ul>
+        </div>
+
+        <div class="privacy-card">
+            <div class="privacy-card-icon purple">
+                <i class="fas fa-share-alt"></i>
+            </div>
+            <h3>Information Sharing</h3>
+            <p>We do not sell, trade, or otherwise transfer your personal information to outside parties without your consent, except as necessary to provide our services.</p>
+            <ul>
+                <li>Travel partners for booking fulfillment</li>
+                <li>Payment processors for transactions</li>
+                <li>Legal requirements when necessary</li>
+            </ul>
+        </div>
+
+        <div class="privacy-card">
+            <div class="privacy-card-icon orange">
+                <i class="fas fa-user-cog"></i>
+            </div>
+            <h3>Your Rights</h3>
+            <p>You have the right to access, correct, or delete your personal information at any time through your account settings.</p>
+            <ul>
+                <li>Access your personal data</li>
+                <li>Request data correction</li>
+                <li>Delete your account and data</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Image Section -->
+    <div class="privacy-image-section">
+        <div class="privacy-image">
+            <div class="privacy-image-placeholder">
+                <i class="fas fa-user-shield"></i>
+                <span>Your Data, Protected</span>
+            </div>
+        </div>
+        <div class="privacy-image-text">
+            <h3>Questions About Privacy?</h3>
+            <p>If you have any questions about this Privacy Policy or our data practices, please don't hesitate to contact our support team. We're here to help ensure your travel experience is safe and secure.</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>privacy@smarttravel.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+1 (555) 123-4567</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>123 Travel Street, City</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Last Updated -->
+    <div class="last-updated">
+        <i class="fas fa-calendar-alt"></i>
+        <strong>Last Updated:</strong> February 8, 2026
+    </div>
+</div>

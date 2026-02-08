@@ -1,0 +1,335 @@
+@model TravelDataAccess.Models.Trip
+@{
+    ViewData["Title"] = "Delete Trip";
+}
+
+<style>
+    .delete-trip-page {
+        padding: 40px 0;
+        min-height: calc(100vh - 120px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .delete-trip-card {
+        max-width: 600px;
+        width: 100%;
+        background: white;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    }
+
+    .delete-header {
+        background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+        padding: 40px;
+        color: white;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .delete-header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 200px;
+        height: 200px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+    }
+
+    .delete-header::after {
+        content: '';
+        position: absolute;
+        bottom: -30%;
+        left: -10%;
+        width: 150px;
+        height: 150px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 50%;
+    }
+
+    .delete-icon {
+        width: 90px;
+        height: 90px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 40px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .delete-header h3 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0;
+        position: relative;
+        z-index: 1;
+    }
+
+    .delete-header p {
+        margin: 10px 0 0;
+        opacity: 0.9;
+        position: relative;
+        z-index: 1;
+    }
+
+    .delete-body {
+        padding: 40px;
+    }
+
+    .warning-box {
+        background: linear-gradient(135deg, #fff3cd 0%, #ffeeba 100%);
+        border: none;
+        border-radius: 16px;
+        padding: 20px 24px;
+        margin-bottom: 30px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .warning-box i {
+        font-size: 28px;
+        color: #856404;
+    }
+
+    .warning-box-content {
+        flex: 1;
+    }
+
+    .warning-box-content strong {
+        color: #856404;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .warning-box-content span {
+        color: #856404;
+        font-size: 0.9rem;
+    }
+
+    .trip-details {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 16px;
+        padding: 25px;
+        margin-bottom: 30px;
+    }
+
+    .trip-details-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .trip-details-header i {
+        color: #667eea;
+        font-size: 20px;
+    }
+
+    .trip-details-header h5 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #1a1a2e;
+        margin: 0;
+    }
+
+    .detail-row {
+        display: flex;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .detail-row:last-child {
+        border-bottom: none;
+    }
+
+    .detail-icon {
+        width: 40px;
+        height: 40px;
+        background: white;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .detail-icon i {
+        color: #00b4db;
+        font-size: 16px;
+    }
+
+    .detail-label {
+        flex: 0 0 100px;
+        font-weight: 600;
+        color: #666;
+        font-size: 0.9rem;
+    }
+
+    .detail-value {
+        flex: 1;
+        font-weight: 600;
+        color: #1a1a2e;
+    }
+
+    .status-badge {
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .status-available {
+        background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+        color: #155724;
+    }
+
+    .status-booked {
+        background: linear-gradient(135deg, #e2e3e5 0%, #d6d8db 100%);
+        color: #383d41;
+    }
+
+    .btn-group-custom {
+        display: flex;
+        gap: 15px;
+    }
+
+    .btn-delete {
+        flex: 1;
+        padding: 16px 24px;
+        background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+        border: none;
+        border-radius: 14px;
+        color: white;
+        font-size: 1.05rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 25px rgba(220, 53, 69, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .btn-delete:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(220, 53, 69, 0.45);
+    }
+
+    .btn-cancel {
+        flex: 1;
+        padding: 16px 24px;
+        background: white;
+        border: 2px solid #dee2e6;
+        border-radius: 14px;
+        color: #6c757d;
+        font-size: 1.05rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .btn-cancel:hover {
+        background: #f8f9fa;
+        border-color: #adb5bd;
+        color: #495057;
+    }
+</style>
+
+<div class="delete-trip-page">
+    <div class="delete-trip-card">
+        <div class="delete-header">
+            <div class="delete-icon">
+                <i class="fas fa-trash-alt"></i>
+            </div>
+            <h3>Delete Trip</h3>
+            <p>This action cannot be undone</p>
+        </div>
+
+        <div class="delete-body">
+            <div class="warning-box">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div class="warning-box-content">
+                    <strong>Warning!</strong>
+                    <span>Are you sure you want to permanently delete this trip? All associated data will be removed.</span>
+                </div>
+            </div>
+
+            <div class="trip-details">
+                <div class="trip-details-header">
+                    <i class="fas fa-info-circle"></i>
+                    <h5>Trip Information</h5>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-icon">
+                        <i class="fas fa-hashtag"></i>
+                    </div>
+                    <span class="detail-label">Code</span>
+                    <span class="detail-value">@Model.Code</span>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <span class="detail-label">Destination</span>
+                    <span class="detail-value">@Model.Destination</span>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <span class="detail-label">Price</span>
+                    <span class="detail-value" style="color: #28a745;">$@Model.Price.ToString("N2")</span>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-icon">
+                        <i class="fas fa-toggle-on"></i>
+                    </div>
+                    <span class="detail-label">Status</span>
+                    <span class="detail-value">
+                        <span class="status-badge @(Model.Status == "Available" ? "status-available" : "status-booked")">
+                            <i class="fas @(Model.Status == "Available" ? "fa-check-circle" : "fa-clock") me-1"></i>
+                            @Model.Status
+                        </span>
+                    </span>
+                </div>
+            </div>
+
+            <form asp-action="Delete" method="post">
+                <input type="hidden" asp-for="ID" />
+                <div class="btn-group-custom">
+                    <button type="submit" class="btn-delete">
+                        <i class="fas fa-trash-alt"></i> Confirm Delete
+                    </button>
+                    <a asp-action="Index" class="btn-cancel">
+                        <i class="fas fa-arrow-left"></i> Go Back
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

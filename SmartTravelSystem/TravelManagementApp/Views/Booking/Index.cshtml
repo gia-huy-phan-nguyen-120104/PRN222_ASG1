@@ -1,0 +1,714 @@
+@model IEnumerable<TravelDataAccess.Models.Booking>
+@{
+    ViewData["Title"] = "My Bookings";
+    var pendingOnly = ViewBag.PendingOnly ?? false;
+    
+    // Destination images mapping
+    var destinationImages = new Dictionary<string, string>
+    {
+        { "paris", "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=100&h=100&fit=crop" },
+        { "tokyo", "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=100&h=100&fit=crop" },
+        { "new york", "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=100&h=100&fit=crop" },
+        { "london", "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=100&h=100&fit=crop" },
+        { "rome", "https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=100&h=100&fit=crop" },
+        { "sydney", "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=100&h=100&fit=crop" },
+        { "dubai", "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=100&h=100&fit=crop" },
+        { "singapore", "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=100&h=100&fit=crop" },
+        { "bali", "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=100&h=100&fit=crop" },
+        { "maldives", "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=100&h=100&fit=crop" },
+        { "default", "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=100&h=100&fit=crop" }
+    };
+    
+    string GetImageUrl(string destination)
+    {
+        var key = destination?.ToLower() ?? "";
+        foreach (var kvp in destinationImages)
+        {
+            if (key.Contains(kvp.Key)) return kvp.Value;
+        }
+        return destinationImages["default"];
+    }
+}
+
+<style>
+    .booking-page {
+        padding: 30px 0;
+    }
+
+    .page-header {
+        background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&h=300&fit=crop') no-repeat center center;
+        background-size: cover;
+        border-radius: 24px;
+        padding: 0;
+        margin-bottom: 35px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    .page-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(0, 180, 219, 0.9) 0%, rgba(0, 131, 176, 0.95) 100%);
+    }
+
+    .page-header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        position: relative;
+        z-index: 1;
+        padding: 40px 45px;
+    }
+
+    .page-title {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        color: white;
+    }
+
+    .page-title-icon {
+        width: 70px;
+        height: 70px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        backdrop-filter: blur(10px);
+    }
+
+    .page-title h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .page-title p {
+        margin: 5px 0 0;
+        opacity: 0.9;
+        font-size: 1rem;
+    }
+
+    .filter-buttons {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .filter-btn {
+        padding: 14px 24px;
+        border-radius: 14px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        backdrop-filter: blur(10px);
+    }
+
+    .filter-btn:hover {
+        background: rgba(255, 255, 255, 0.25);
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .filter-btn.active {
+        background: white;
+        color: #0083b0;
+        border-color: white;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .filter-btn-new {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        border-color: transparent;
+    }
+
+    .filter-btn-new:hover {
+        background: linear-gradient(135deg, #218838 0%, #1aa179 100%);
+        border-color: transparent;
+    }
+
+    .stats-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 18px;
+        padding: 25px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .stat-icon {
+        width: 55px;
+        height: 55px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: white;
+    }
+
+    .stat-icon.blue { background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%); }
+    .stat-icon.green { background: linear-gradient(135deg, #28a745 0%, #20c997 100%); }
+    .stat-icon.orange { background: linear-gradient(135deg, #fd7e14 0%, #ffc107 100%); }
+    .stat-icon.red { background: linear-gradient(135deg, #dc3545 0%, #c82333 100%); }
+
+    .stat-content h4 {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #1a1a2e;
+        margin: 0;
+    }
+
+    .stat-content span {
+        color: #666;
+        font-size: 0.9rem;
+    }
+
+    .booking-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+        gap: 25px;
+    }
+
+    .booking-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+    }
+
+    .booking-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    .booking-card-header {
+        position: relative;
+        height: 120px;
+        overflow: hidden;
+    }
+
+    .booking-card-header img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .booking-card-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.6) 100%);
+    }
+
+    .booking-id-badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        background: white;
+        color: #0083b0;
+        padding: 8px 16px;
+        border-radius: 25px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .booking-status-badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        padding: 8px 16px;
+        border-radius: 25px;
+        font-weight: 600;
+        font-size: 0.8rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .status-pending {
+        background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        color: #e65100;
+    }
+
+    .status-confirmed {
+        background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+        color: #1b5e20;
+    }
+
+    .status-cancelled {
+        background: linear-gradient(135deg, #ffeef8 0%, #ffcdd2 100%);
+        color: #c62828;
+    }
+
+    .destination-overlay {
+        position: absolute;
+        bottom: 15px;
+        left: 15px;
+        color: white;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .destination-overlay i {
+        font-size: 18px;
+    }
+
+    .destination-overlay span {
+        font-size: 1.2rem;
+        font-weight: 700;
+    }
+
+    .booking-card-body {
+        padding: 25px;
+    }
+
+    .booking-info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-bottom: 20px;
+    }
+
+    .booking-info-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .booking-info-icon {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #0083b0;
+        font-size: 16px;
+    }
+
+    .booking-info-text {
+        flex: 1;
+    }
+
+    .booking-info-text label {
+        display: block;
+        color: #888;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 3px;
+    }
+
+    .booking-info-text span {
+        font-weight: 600;
+        color: #1a1a2e;
+        font-size: 0.95rem;
+    }
+
+    .booking-info-text span.price {
+        color: #28a745;
+        font-size: 1.1rem;
+    }
+
+    .booking-card-actions {
+        padding-top: 20px;
+        border-top: 1px solid #f0f0f0;
+        display: flex;
+        gap: 12px;
+    }
+
+    .action-btn {
+        flex: 1;
+        padding: 12px 20px;
+        border-radius: 12px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .action-btn-dropdown {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .action-btn-dropdown:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .action-btn-cancel {
+        background: transparent;
+        border: 2px solid #dc3545;
+        color: #dc3545;
+    }
+
+    .action-btn-cancel:hover {
+        background: #dc3545;
+        color: white;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 80px 40px;
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .empty-state-image {
+        width: 200px;
+        height: 200px;
+        margin: 0 auto 30px;
+        background: url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=300&h=300&fit=crop') no-repeat center center;
+        background-size: cover;
+        border-radius: 50%;
+        position: relative;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .empty-state-image::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 180, 219, 0.3);
+        border-radius: 50%;
+    }
+
+    .empty-state-image::after {
+        content: '\f5b0';
+        font-family: 'Font Awesome 6 Free';
+        font-weight: 900;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 60px;
+        color: white;
+        text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .empty-state h4 {
+        color: #627d98;
+        margin-bottom: 15px;
+        font-weight: 600;
+        font-size: 1.4rem;
+    }
+
+    .empty-state p {
+        color: #888;
+        margin-bottom: 25px;
+    }
+
+    .empty-state-btn {
+        padding: 16px 40px;
+        background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%);
+        border: none;
+        border-radius: 14px;
+        color: white;
+        font-size: 1.05rem;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 0 10px 30px rgba(0, 180, 219, 0.35);
+        transition: all 0.3s ease;
+    }
+
+    .empty-state-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(0, 180, 219, 0.45);
+        color: white;
+    }
+
+    @@media (max-width: 768px) {
+        .page-header-content {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .page-title {
+            flex-direction: column;
+        }
+
+        .booking-cards {
+            grid-template-columns: 1fr;
+        }
+
+        .booking-info-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="booking-page">
+    <div class="page-header">
+        <div class="page-header-content">
+            <div class="page-title">
+                <div class="page-title-icon">
+                    <i class="fas fa-ticket-alt"></i>
+                </div>
+                <div>
+                    <h2>My Bookings</h2>
+                    <p>Manage and track all your travel reservations</p>
+                </div>
+            </div>
+            <div class="filter-buttons">
+                <a asp-action="Index" asp-route-pendingOnly="false" 
+                   class="filter-btn @(!pendingOnly ? "active" : "")">
+                    <i class="fas fa-list"></i> All Bookings
+                </a>
+                <a asp-action="Index" asp-route-pendingOnly="true" 
+                   class="filter-btn @(pendingOnly ? "active" : "")">
+                    <i class="fas fa-clock"></i> Pending Only
+                </a>
+                <a asp-action="Create" class="filter-btn filter-btn-new">
+                    <i class="fas fa-plus"></i> New Booking
+                </a>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.Any())
+    {
+        var totalBookings = Model.Count();
+        var confirmedBookings = Model.Count(b => b.Status == "Confirmed");
+        var pendingBookings = Model.Count(b => b.Status == "Pending");
+        var cancelledBookings = Model.Count(b => b.Status == "Cancelled");
+
+        <div class="stats-cards">
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fas fa-ticket-alt"></i>
+                </div>
+                <div class="stat-content">
+                    <h4>@totalBookings</h4>
+                    <span>Total Bookings</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-content">
+                    <h4>@confirmedBookings</h4>
+                    <span>Confirmed</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-content">
+                    <h4>@pendingBookings</h4>
+                    <span>Pending</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon red">
+                    <i class="fas fa-times-circle"></i>
+                </div>
+                <div class="stat-content">
+                    <h4>@cancelledBookings</h4>
+                    <span>Cancelled</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="booking-cards">
+            @foreach (var booking in Model)
+            {
+                <div class="booking-card">
+                    <div class="booking-card-header">
+                        <img src="@GetImageUrl(booking.Trip?.Destination)" alt="@booking.Trip?.Destination" style="width: 100%; height: 120px; object-fit: cover;" />
+                        <span class="booking-id-badge">#@booking.ID</span>
+                        @if (booking.Status == "Pending")
+                        {
+                            <span class="booking-status-badge status-pending">
+                                <i class="fas fa-clock"></i> Pending
+                            </span>
+                        }
+                        else if (booking.Status == "Confirmed")
+                        {
+                            <span class="booking-status-badge status-confirmed">
+                                <i class="fas fa-check-circle"></i> Confirmed
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="booking-status-badge status-cancelled">
+                                <i class="fas fa-times-circle"></i> Cancelled
+                            </span>
+                        }
+                        <div class="destination-overlay">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>@booking.Trip?.Destination</span>
+                        </div>
+                    </div>
+                    <div class="booking-card-body">
+                        @if ((bool)(ViewBag.IsAdmin ?? false))
+                        {
+                            <div class="booking-info-grid" style="margin-bottom: 15px;">
+                                <div class="booking-info-item">
+                                    <div class="booking-info-icon">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="booking-info-text">
+                                        <label>Customer</label>
+                                        <span>@booking.Customer?.FullName</span>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        <div class="booking-info-grid">
+                            <div class="booking-info-item">
+                                <div class="booking-info-icon">
+                                    <i class="fas fa-tag"></i>
+                                </div>
+                                <div class="booking-info-text">
+                                    <label>Trip Code</label>
+                                    <span>@booking.Trip?.Code</span>
+                                </div>
+                            </div>
+                            <div class="booking-info-item">
+                                <div class="booking-info-icon">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                                <div class="booking-info-text">
+                                    <label>Price</label>
+                                    <span class="price">$@booking.Trip?.Price.ToString("N2")</span>
+                                </div>
+                            </div>
+                            <div class="booking-info-item">
+                                <div class="booking-info-icon">
+                                    <i class="fas fa-calendar"></i>
+                                </div>
+                                <div class="booking-info-text">
+                                    <label>Booking Date</label>
+                                    <span>@booking.BookingDate.ToString("MMM dd, yyyy")</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="booking-card-actions">
+                            @if ((bool)(ViewBag.IsAdmin ?? false))
+                            {
+                                <div class="btn-group" role="group" style="flex: 1;">
+                                    <button type="button" class="action-btn action-btn-dropdown dropdown-toggle" 
+                                            data-bs-toggle="dropdown" aria-expanded="false" style="width: 100%;">
+                                        <i class="fas fa-edit"></i> Update Status
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+                                        <li>
+                                            <form asp-action="Edit" asp-route-id="@booking.ID" method="post">
+                                                <input type="hidden" name="status" value="Pending" />
+                                                <button type="submit" class="dropdown-item">
+                                                    <i class="fas fa-clock text-warning me-2"></i> Pending
+                                                </button>
+                                            </form>
+                                        </li>
+                                        <li>
+                                            <form asp-action="Edit" asp-route-id="@booking.ID" method="post">
+                                                <input type="hidden" name="status" value="Confirmed" />
+                                                <button type="submit" class="dropdown-item">
+                                                    <i class="fas fa-check-circle text-success me-2"></i> Confirmed
+                                                </button>
+                                            </form>
+                                        </li>
+                                        <li>
+                                            <form asp-action="Edit" asp-route-id="@booking.ID" method="post">
+                                                <input type="hidden" name="status" value="Cancelled" />
+                                                <button type="submit" class="dropdown-item">
+                                                    <i class="fas fa-times-circle text-danger me-2"></i> Cancelled
+                                                </button>
+                                            </form>
+                                        </li>
+                                    </ul>
+                                </div>
+                            }
+                            else
+                            {
+                                @if (booking.Status != "Cancelled")
+                                {
+                                    <form asp-action="Edit" asp-route-id="@booking.ID" method="post" style="flex: 1;">
+                                        <input type="hidden" name="status" value="Cancelled" />
+                                        <button type="submit" class="action-btn action-btn-cancel" style="width: 100%;"
+                                                onclick="return confirm('Are you sure you want to cancel this booking?');">
+                                            <i class="fas fa-times"></i> Cancel Booking
+                                        </button>
+                                    </form>
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+            <div class="empty-state-image"></div>
+            <h4>
+                @if (pendingOnly)
+                {
+                    <text>No pending bookings found</text>
+                }
+                else
+                {
+                    <text>You haven't made any bookings yet</text>
+                }
+            </h4>
+            <p>Start exploring amazing destinations and book your dream trip today!</p>
+            <a asp-action="Create" class="empty-state-btn">
+                <i class="fas fa-plus-circle"></i> Make Your First Booking
+            </a>
+        </div>
+    }
+</div>

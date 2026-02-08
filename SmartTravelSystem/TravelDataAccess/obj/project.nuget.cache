@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "+euSKRhki1Q=",
+  "dgSpecHash": "+hEBS6JPycc=",
   "success": true,
-  "projectFilePath": "D:\\Specialization7\\PRN222\\AG1\\ASG_PRN222_PhamHongQuan_De180093_SE18D05\\SmartTravelSystem\\TravelDataAccess\\TravelDataAccess.csproj",
+  "projectFilePath": "D:\\Specialization7\\PRN222\\AG1\\ASG_PRN222_TranVanTung_De180109_SE18D05\\SmartTravelSystem\\TravelDataAccess\\TravelDataAccess.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\admin\\.nuget\\packages\\azure.core\\1.25.0\\azure.core.1.25.0.nupkg.sha512",
     "C:\\Users\\admin\\.nuget\\packages\\azure.identity\\1.7.0\\azure.identity.1.7.0.nupkg.sha512",

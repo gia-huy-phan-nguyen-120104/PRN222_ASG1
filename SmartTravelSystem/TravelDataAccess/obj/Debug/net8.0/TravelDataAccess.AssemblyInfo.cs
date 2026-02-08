@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TravelDataAccess")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+293a76a7e81ba5a40f4288754d8e6179e7d39e4a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+027cf93348a2866330458346eb544b35447d1c5b")]
 [assembly: System.Reflection.AssemblyProductAttribute("TravelDataAccess")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TravelDataAccess")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
